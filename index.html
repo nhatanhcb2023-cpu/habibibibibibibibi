@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chúc Mừng Năm Mới! 🎂</title>
+  <title>Gây 🎂</title>
   <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -11,42 +11,14 @@
       margin: 0;
       height: 100vh;
       overflow: hidden;
-      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #a1c4fd);
-      background-size: 400% 400%;
-      animation: gradientBG 10s ease infinite;
+      background: radial-gradient(circle at center, #fff5f7 0%, #ffdde1 100%);
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
     }
 
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    #floating-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-    .floater {
-      position: absolute;
-      bottom: -60px;
-      font-size: 28px;
-      opacity: 0.75;
-      animation: floatUp linear infinite;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.8; }
-      85% { opacity: 0.8; }
-      100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
-    }
-
+    /* Khu vực sân khấu chính */
     #stage {
       width: 100%;
       max-width: 800px;
@@ -56,26 +28,9 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 40px;
-      z-index: 10;
     }
 
-    .pedestal {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .pedestal::after {
-      content: "";
-      width: 120px;
-      height: 22px;
-      background: rgba(0, 0, 0, 0.14);
-      border-radius: 50%;
-      filter: blur(4px);
-      margin-top: -10px;
-      z-index: -1;
-    }
-
+    /* Mèo chuối + dòng chữ bên dưới */
     #cat-box {
       display: flex;
       flex-direction: column;
@@ -85,24 +40,25 @@
       user-select: none;
       transition: transform 0.2s;
     }
-    #cat-box:hover { transform: scale(1.08); }
+    #cat-box:hover { transform: scale(1.06); }
     #cat-canvas {
       width: 150px;
       height: auto;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.22));
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
     }
     #hint-text {
-      margin-top: 12px;
+      margin-top: 10px;
       background: #ff4757;
       color: #fff;
-      padding: 7px 16px;
-      border-radius: 25px;
+      padding: 6px 14px;
+      border-radius: 20px;
       font-weight: bold;
       font-size: 15px;
-      box-shadow: 0 5px 15px rgba(255, 71, 87, 0.45);
+      box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4);
       animation: pulse 1.2s infinite;
     }
 
+    /* Hiệu ứng mèo xoay vòng cực nhanh và bay sang phải */
     .throw-cat {
       animation: spinAndFly 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
       pointer-events: none;
@@ -114,6 +70,7 @@
       100% { transform: translate(430px, 10px) rotate(2160deg) scale(0.8); opacity: 0; }
     }
 
+    /* Quả trứng bên phải */
     #egg-box {
       position: relative;
       display: flex;
@@ -124,9 +81,10 @@
     #egg-canvas {
       width: 170px;
       height: auto;
-      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.18));
     }
 
+    /* Đường nứt trên trứng */
     #crack-svg {
       position: absolute;
       width: 130px;
@@ -144,11 +102,11 @@
       80% { transform: rotate(14deg) scale(1.18); }
     }
 
+    /* Màn hình kết quả sau khi trứng nở */
     #birthday-card {
       position: fixed;
       inset: 0;
-      background: rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 240, 245, 0.96);
       display: none;
       flex-direction: column;
       justify-content: center;
@@ -159,52 +117,41 @@
       animation: popUp 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
 
-    .card-inner {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 28px 24px;
-      border-radius: 30px;
-      box-shadow: 0 20px 45px rgba(255, 71, 87, 0.25);
-      border: 3px solid #fff;
-      max-width: 400px;
-      width: 100%;
-    }
-
     @keyframes popUp {
       0% { transform: scale(0.2); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     #friend-photo {
-      width: 195px;
-      height: 195px;
+      width: 210px;
+      height: 210px;
       object-fit: cover;
       border-radius: 50%;
       border: 6px solid #ff6b81;
       box-shadow: 0 12px 30px rgba(255, 107, 129, 0.45);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .bday-title {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
       color: #ff4757;
       margin: 4px 0;
     }
 
     .bday-date {
-      display: inline-block;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: bold;
-      color: #ff7f50;
-      background: #fff5f5;
+      color: #ffa502;
+      background: #fff;
       padding: 6px 20px;
       border-radius: 30px;
-      border: 2px dashed #ff7f50;
-      margin: 8px 0 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin: 8px 0 14px;
     }
 
     .cake {
-      font-size: 64px;
+      font-size: 68px;
       line-height: 1;
       margin: 6px 0;
       animation: bounce 1.2s infinite;
@@ -233,37 +180,32 @@
 </head>
 <body>
 
-  <div id="floating-bg"></div>
-
   <div id="stage">
-    <div class="pedestal">
-      <div id="cat-box" onclick="startMeme()">
-        <canvas id="cat-canvas"></canvas>
-        <div id="hint-text">Bấm vào con mồn lèo 👆</div>
-      </div>
+    <!-- Mèo chuối bên trái -->
+    <div id="cat-box" onclick="startMeme()">
+      <canvas id="cat-canvas"></canvas>
+      <div id="hint-text">Bấm vào con mồn lèo 👆</div>
     </div>
 
-    <div class="pedestal">
-      <div id="egg-box">
-        <canvas id="egg-canvas"></canvas>
-        <svg id="crack-svg" viewBox="0 0 100 120">
-          <polyline points="50,10 42,35 58,50 40,72 55,90 48,110"
-                    fill="none" stroke="#4a2c11" stroke-width="4" stroke-linecap="round" />
-        </svg>
-      </div>
+    <!-- Quả trứng bên phải -->
+    <div id="egg-box">
+      <canvas id="egg-canvas"></canvas>
+      <svg id="crack-svg" viewBox="0 0 100 120">
+        <polyline points="50,10 42,35 58,50 40,72 55,90 48,110"
+                  fill="none" stroke="#4a2c11" stroke-width="4" stroke-linecap="round" />
+      </svg>
     </div>
   </div>
 
+  <!-- Khung chúc mừng nở ra từ trứng -->
   <div id="birthday-card">
-    <div class="card-inner">
-      <img id="friend-photo" src="huuchi.jpg" alt="Ảnh sinh nhật" />
-      <div class="bday-title">Me Ri Chít Mệt! 🎉</div>
-      <div class="bday-date">🎂 13 / 12 / 2008 🎂</div>
-      <div class="cake">🎂🕯️</div>
-      <p style="font-size: 16px; color: #2f3542; margin: 10px 0 0; line-height: 1.5;">
-        Chúc tuổi mới luôn gây! 🥳
-      </p>
-    </div>
+    <img id="friend-photo" src="huuchi.jpg" alt="Ảnh sinh nhật" />
+    <div class="bday-title">CHÚC MỪNG NĂM MỚI! 🎉</div>
+    <div class="bday-date">🎂 13 / 12 / 2008 🎂</div>
+    <div class="cake">🎂🕯️</div>
+    <p style="font-size: 16px; color: #2f3542; max-width: 380px; margin-top: 8px;">
+      Chúc tuổi mới luôn gây 🥳
+    </p>
   </div>
 
   <audio id="bg-music" loop>
@@ -271,43 +213,23 @@
   </audio>
 
   <script>
-    const bgContainer = document.getElementById('floating-bg');
-    const icons = ['🎈', '🎉', '✨', '🎁', '🎂', '🥳', '🍌', '💖'];
-    for (let i = 0; i < 22; i++) {
-      const span = document.createElement('span');
-      span.className = 'floater';
-      span.innerText = icons[i % icons.length];
-      span.style.left = Math.random() * 100 + 'vw';
-      span.style.fontSize = (20 + Math.random() * 18) + 'px';
-      span.style.animationDuration = (6 + Math.random() * 7) + 's';
-      span.style.animationDelay = (-Math.random() * 10) + 's';
-      bgContainer.appendChild(span);
-    }
-
     let started = false;
 
-    // Hàm tách nền riêng cho mèo chuối (bảo vệ màu vàng vỏ chuối, chỉ xóa xanh lá thuần)
-    function removeGreenScreen(imgSrc, canvasId) {
+    function loadChromaKeyGreen(imgSrc, canvasId) {
       const img = new Image();
+      img.crossOrigin = "Anonymous";
       img.onload = () => {
         const canvas = document.getElementById(canvasId);
         const ctx = canvas.getContext('2d');
         canvas.width = img.width;
         canvas.height = img.height;
         ctx.drawImage(img, 0, 0);
-
         const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const d = frame.data;
-
         for (let i = 0; i < d.length; i += 4) {
           const r = d[i], g = d[i + 1], b = d[i + 2];
-          // Chỉ xóa khi kênh xanh lá (g) lớn hơn hẳn kênh đỏ (r) để không ăn vào vỏ chuối màu vàng
-          const greenDominance = g - Math.max(r, b);
-          if (greenDominance > 65) {
+          if (g > 150 && g > r * 1.4 && g > b * 1.4) {
             d[i + 3] = 0;
-          } else if (greenDominance > 35) {
-            // Làm mượt viền ngoài của mèo
-            d[i + 3] = Math.round(((65 - greenDominance) / 30) * 255);
           }
         }
         ctx.putImageData(frame, 0, 0);
@@ -315,37 +237,57 @@
       img.src = imgSrc;
     }
 
-    // Hàm tách nền trắng cho quả trứng
-    function removeWhiteBackground(imgSrc, canvasId, tolerance) {
+    function loadRemoveWhite(imgSrc, canvasId) {
       const img = new Image();
+      img.crossOrigin = "Anonymous";
       img.onload = () => {
         const canvas = document.getElementById(canvasId);
         const ctx = canvas.getContext('2d');
         canvas.width = img.width;
         canvas.height = img.height;
         ctx.drawImage(img, 0, 0);
-
         const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const d = frame.data;
-        const bgR = d[0], bgG = d[1], bgB = d[2];
-
         for (let i = 0; i < d.length; i += 4) {
           const r = d[i], g = d[i + 1], b = d[i + 2];
-          const diff = Math.sqrt(
-            (r - bgR) * (r - bgR) +
-            (g - bgG) * (g - bgG) +
-            (b - bgB) * (b - bgB)
-          );
-          if (diff < tolerance) {
+          if (r > 235 && g > 235 && b > 235) {
             d[i + 3] = 0;
-          } else if (diff < tolerance + 20) {
-            d[i + 3] = Math.round(((diff - tolerance) / 20) * 255);
           }
         }
         ctx.putImageData(frame, 0, 0);
       };
       img.src = imgSrc;
     }
+
+    loadChromaKeyGreen('banana.jpg', 'cat-canvas');
+    loadRemoveWhite('trung.jpg', 'egg-canvas');
+
+    function startMeme() {
+      if (started) return;
+      started = true;
+
+      const music = document.getElementById('bg-music');
+      music.play().catch(() => {});
+
+      document.getElementById('hint-text').style.display = 'none';
+      const catBox = document.getElementById('cat-box');
+      catBox.classList.add('throw-cat');
+
+      setTimeout(() => {
+        document.getElementById('egg-box').classList.add('shake-egg');
+        document.getElementById('crack-svg').style.opacity = '1';
+      }, 750);
+
+      setTimeout(() => {
+        document.getElementById('stage').style.display = 'none';
+        document.getElementById('birthday-card').style.display = 'flex';
+        confetti({ particleCount: 180, spread: 90, origin: { y: 0.6 } });
+      }, 1300);
+    }
+  </script>
+</body>
+</html>
+
 
     removeGreenScreen('banana.jpg', 'cat-canvas');
 
