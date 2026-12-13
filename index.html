@@ -11,13 +11,45 @@
       margin: 0;
       height: 100vh;
       overflow: hidden;
-      background: radial-gradient(circle at center, #fff5f7 0%, #ffdde1 100%);
+      /* Nền chuyển màu động rực rỡ */
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #a1c4fd);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
     }
 
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Các icon trang trí bay lơ lửng ở nền */
+    #floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .floater {
+      position: absolute;
+      bottom: -60px;
+      font-size: 28px;
+      opacity: 0.75;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Sân khấu chính */
     #stage {
       width: 100%;
       max-width: 800px;
@@ -27,6 +59,25 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 40px;
+      z-index: 10;
+    }
+
+    /* Bệ đứng mờ ảo dưới chân mèo và trứng */
+    .pedestal {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pedestal::after {
+      content: "";
+      width: 120px;
+      height: 22px;
+      background: rgba(0, 0, 0, 0.14);
+      border-radius: 50%;
+      filter: blur(4px);
+      margin-top: -10px;
+      z-index: -1;
     }
 
     #cat-box {
@@ -38,21 +89,21 @@
       user-select: none;
       transition: transform 0.2s;
     }
-    #cat-box:hover { transform: scale(1.06); }
+    #cat-box:hover { transform: scale(1.08); }
     #cat-canvas {
       width: 150px;
       height: auto;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.22));
     }
     #hint-text {
-      margin-top: 10px;
+      margin-top: 12px;
       background: #ff4757;
       color: #fff;
-      padding: 6px 14px;
-      border-radius: 20px;
+      padding: 7px 16px;
+      border-radius: 25px;
       font-weight: bold;
       font-size: 15px;
-      box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4);
+      box-shadow: 0 5px 15px rgba(255, 71, 87, 0.45);
       animation: pulse 1.2s infinite;
     }
 
@@ -77,7 +128,7 @@
     #egg-canvas {
       width: 170px;
       height: auto;
-      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.18));
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
     }
 
     #crack-svg {
@@ -97,10 +148,12 @@
       80% { transform: rotate(14deg) scale(1.18); }
     }
 
+    /* Thiệp chúc mừng nổi bật với khung kính mờ (Glassmorphism) */
     #birthday-card {
       position: fixed;
       inset: 0;
-      background: rgba(255, 240, 245, 0.96);
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
       display: none;
       flex-direction: column;
       justify-content: center;
@@ -111,41 +164,52 @@
       animation: popUp 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
 
+    .card-inner {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 28px 24px;
+      border-radius: 30px;
+      box-shadow: 0 20px 45px rgba(255, 71, 87, 0.25);
+      border: 3px solid #fff;
+      max-width: 400px;
+      width: 100%;
+    }
+
     @keyframes popUp {
       0% { transform: scale(0.2); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     #friend-photo {
-      width: 210px;
-      height: 210px;
+      width: 195px;
+      height: 195px;
       object-fit: cover;
       border-radius: 50%;
       border: 6px solid #ff6b81;
       box-shadow: 0 12px 30px rgba(255, 107, 129, 0.45);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .bday-title {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       color: #ff4757;
       margin: 4px 0;
     }
 
     .bday-date {
-      font-size: 20px;
+      display: inline-block;
+      font-size: 19px;
       font-weight: bold;
-      color: #ffa502;
-      background: #fff;
+      color: #ff7f50;
+      background: #fff5f5;
       padding: 6px 20px;
       border-radius: 30px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      margin: 8px 0 14px;
+      border: 2px dashed #ff7f50;
+      margin: 8px 0 12px;
     }
 
     .cake {
-      font-size: 68px;
+      font-size: 64px;
       line-height: 1;
       margin: 6px 0;
       animation: bounce 1.2s infinite;
@@ -174,29 +238,38 @@
 </head>
 <body>
 
+  <!-- Lớp nền họa tiết bay lơ lửng -->
+  <div id="floating-bg"></div>
+
   <div id="stage">
-    <div id="cat-box" onclick="startMeme()">
-      <canvas id="cat-canvas"></canvas>
-      <div id="hint-text">Bấm vào con mèo 👆</div>
+    <div class="pedestal">
+      <div id="cat-box" onclick="startMeme()">
+        <canvas id="cat-canvas"></canvas>
+        <div id="hint-text">Bấm vào con mèo 👆</div>
+      </div>
     </div>
 
-    <div id="egg-box">
-      <canvas id="egg-canvas"></canvas>
-      <svg id="crack-svg" viewBox="0 0 100 120">
-        <polyline points="50,10 42,35 58,50 40,72 55,90 48,110"
-                  fill="none" stroke="#4a2c11" stroke-width="4" stroke-linecap="round" />
-      </svg>
+    <div class="pedestal">
+      <div id="egg-box">
+        <canvas id="egg-canvas"></canvas>
+        <svg id="crack-svg" viewBox="0 0 100 120">
+          <polyline points="50,10 42,35 58,50 40,72 55,90 48,110"
+                    fill="none" stroke="#4a2c11" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
     </div>
   </div>
 
   <div id="birthday-card">
-    <img id="friend-photo" src="huuchi.jpg" alt="Ảnh sinh nhật" />
-    <div class="bday-title">CHÚC MỪNG SINH NHẬT! 🎉</div>
-    <div class="bday-date">🎂 13 / 12 / 2008 🎂</div>
-    <div class="cake">🎂🕯️</div>
-    <p style="font-size: 16px; color: #2f3542; max-width: 380px; margin-top: 8px;">
-      Chúc tuổi mới luôn vui vẻ, bớt báo và ngày càng đỉnh hơn nha! 🥳
-    </p>
+    <div class="card-inner">
+      <img id="friend-photo" src="huuchi.jpg" alt="Ảnh sinh nhật" />
+      <div class="bday-title">CHÚC MỪNG SINH NHẬT! 🎉</div>
+      <div class="bday-date">🎂 13 / 12 / 2008 🎂</div>
+      <div class="cake">🎂🕯️</div>
+      <p style="font-size: 16px; color: #2f3542; margin: 10px 0 0; line-height: 1.5;">
+        Chúc tuổi mới luôn vui vẻ, bớt báo và ngày càng đỉnh hơn nha! 🥳
+      </p>
+    </div>
   </div>
 
   <audio id="bg-music" loop>
@@ -204,9 +277,22 @@
   </audio>
 
   <script>
+    // Tạo các icon sinh nhật bay lơ lửng khắp nền
+    const bgContainer = document.getElementById('floating-bg');
+    const icons = ['🎈', '🎉', '✨', '🎁', '🎂', '🥳', '🍌', '💖'];
+    for (let i = 0; i < 22; i++) {
+      const span = document.createElement('span');
+      span.className = 'floater';
+      span.innerText = icons[i % icons.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.fontSize = (20 + Math.random() * 18) + 'px';
+      span.style.animationDuration = (6 + Math.random() * 7) + 's';
+      span.style.animationDelay = (-Math.random() * 10) + 's';
+      bgContainer.appendChild(span);
+    }
+
     let started = false;
 
-    // Hàm xóa nền thông minh dựa vào màu góc ảnh (xử lý được cả nhiễu JPG)
     function removeBackgroundByCorner(imgSrc, canvasId, tolerance) {
       const img = new Image();
       img.onload = () => {
@@ -218,28 +304,18 @@
 
         const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const d = frame.data;
-
-        // Lấy màu nền chuẩn tại góc trên cùng bên trái (pixel 0,0)
-        const bgR = d[0];
-        const bgG = d[1];
-        const bgB = d[2];
+        const bgR = d[0], bgG = d[1], bgB = d[2];
 
         for (let i = 0; i < d.length; i += 4) {
-          const r = d[i];
-          const g = d[i + 1];
-          const b = d[i + 2];
-
-          // Tính khoảng cách màu so với màu nền góc ảnh
+          const r = d[i], g = d[i + 1], b = d[i + 2];
           const diff = Math.sqrt(
             (r - bgR) * (r - bgR) +
             (g - bgG) * (g - bgG) +
             (b - bgB) * (b - bgB)
           );
-
           if (diff < tolerance) {
-            d[i + 3] = 0; // Trong suốt hoàn toàn
+            d[i + 3] = 0;
           } else if (diff < tolerance + 25) {
-            // Làm mờ viền chống răng cưa
             d[i + 3] = Math.round(((diff - tolerance) / 25) * 255);
           }
         }
@@ -248,7 +324,6 @@
       img.src = imgSrc;
     }
 
-    // Mèo chuối phông xanh dùng ngưỡng 115, quả trứng phông trắng dùng ngưỡng 45
     removeBackgroundByCorner('banana.jpg', 'cat-canvas', 115);
     removeBackgroundByCorner('trung.jpg', 'egg-canvas', 45);
 
@@ -271,10 +346,5 @@
       setTimeout(() => {
         document.getElementById('stage').style.display = 'none';
         document.getElementById('birthday-card').style.display = 'flex';
-        confetti({ particleCount: 180, spread: 90, origin: { y: 0.6 } });
-      }, 1300);
-    }
-  </script>
-</body>
-</html>
+
 
