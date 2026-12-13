@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chúc Mừng Sinh Nhật! 🎂</title>
+  <title>Chúc Mừng Năm Mới! 🎂</title>
   <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -11,7 +11,6 @@
       margin: 0;
       height: 100vh;
       overflow: hidden;
-      /* Nền chuyển màu động rực rỡ */
       background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #a1c4fd);
       background-size: 400% 400%;
       animation: gradientBG 10s ease infinite;
@@ -27,7 +26,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Các icon trang trí bay lơ lửng ở nền */
     #floating-bg {
       position: fixed;
       inset: 0;
@@ -49,7 +47,6 @@
       100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
     }
 
-    /* Sân khấu chính */
     #stage {
       width: 100%;
       max-width: 800px;
@@ -62,7 +59,6 @@
       z-index: 10;
     }
 
-    /* Bệ đứng mờ ảo dưới chân mèo và trứng */
     .pedestal {
       position: relative;
       display: flex;
@@ -148,7 +144,6 @@
       80% { transform: rotate(14deg) scale(1.18); }
     }
 
-    /* Thiệp chúc mừng nổi bật với khung kính mờ (Glassmorphism) */
     #birthday-card {
       position: fixed;
       inset: 0;
@@ -238,14 +233,13 @@
 </head>
 <body>
 
-  <!-- Lớp nền họa tiết bay lơ lửng -->
   <div id="floating-bg"></div>
 
   <div id="stage">
     <div class="pedestal">
       <div id="cat-box" onclick="startMeme()">
         <canvas id="cat-canvas"></canvas>
-        <div id="hint-text">Bấm vào con mèo 👆</div>
+        <div id="hint-text">Bấm vào con mồn lèo 👆</div>
       </div>
     </div>
 
@@ -263,11 +257,11 @@
   <div id="birthday-card">
     <div class="card-inner">
       <img id="friend-photo" src="huuchi.jpg" alt="Ảnh sinh nhật" />
-      <div class="bday-title">CHÚC MỪNG SINH NHẬT! 🎉</div>
+      <div class="bday-title">Me Ri Chít Mệt! 🎉</div>
       <div class="bday-date">🎂 13 / 12 / 2008 🎂</div>
       <div class="cake">🎂🕯️</div>
       <p style="font-size: 16px; color: #2f3542; margin: 10px 0 0; line-height: 1.5;">
-        Chúc tuổi mới luôn vui vẻ, bớt báo và ngày càng đỉnh hơn nha! 🥳
+        Chúc tuổi mới luôn gây! 🥳
       </p>
     </div>
   </div>
@@ -277,7 +271,6 @@
   </audio>
 
   <script>
-    // Tạo các icon sinh nhật bay lơ lửng khắp nền
     const bgContainer = document.getElementById('floating-bg');
     const icons = ['🎈', '🎉', '✨', '🎁', '🎂', '🥳', '🍌', '💖'];
     for (let i = 0; i < 22; i++) {
@@ -293,7 +286,37 @@
 
     let started = false;
 
-    function removeBackgroundByCorner(imgSrc, canvasId, tolerance) {
+    // Hàm tách nền riêng cho mèo chuối (bảo vệ màu vàng vỏ chuối, chỉ xóa xanh lá thuần)
+    function removeGreenScreen(imgSrc, canvasId) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+
+        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const d = frame.data;
+
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          // Chỉ xóa khi kênh xanh lá (g) lớn hơn hẳn kênh đỏ (r) để không ăn vào vỏ chuối màu vàng
+          const greenDominance = g - Math.max(r, b);
+          if (greenDominance > 65) {
+            d[i + 3] = 0;
+          } else if (greenDominance > 35) {
+            // Làm mượt viền ngoài của mèo
+            d[i + 3] = Math.round(((65 - greenDominance) / 30) * 255);
+          }
+        }
+        ctx.putImageData(frame, 0, 0);
+      };
+      img.src = imgSrc;
+    }
+
+    // Hàm tách nền trắng cho quả trứng
+    function removeWhiteBackground(imgSrc, canvasId, tolerance) {
       const img = new Image();
       img.onload = () => {
         const canvas = document.getElementById(canvasId);
@@ -315,8 +338,8 @@
           );
           if (diff < tolerance) {
             d[i + 3] = 0;
-          } else if (diff < tolerance + 25) {
-            d[i + 3] = Math.round(((diff - tolerance) / 25) * 255);
+          } else if (diff < tolerance + 20) {
+            d[i + 3] = Math.round(((diff - tolerance) / 20) * 255);
           }
         }
         ctx.putImageData(frame, 0, 0);
@@ -324,27 +347,7 @@
       img.src = imgSrc;
     }
 
-    removeBackgroundByCorner('banana.jpg', 'cat-canvas', 115);
-    removeBackgroundByCorner('trung.jpg', 'egg-canvas', 45);
+    removeGreenScreen('banana.jpg', 'cat-canvas');
 
-    function startMeme() {
-      if (started) return;
-      started = true;
-
-      const music = document.getElementById('bg-music');
-      music.play().catch(() => {});
-
-      document.getElementById('hint-text').style.display = 'none';
-      const catBox = document.getElementById('cat-box');
-      catBox.classList.add('throw-cat');
-
-      setTimeout(() => {
-        document.getElementById('egg-box').classList.add('shake-egg');
-        document.getElementById('crack-svg').style.opacity = '1';
-      }, 750);
-
-      setTimeout(() => {
-        document.getElementById('stage').style.display = 'none';
-        document.getElementById('birthday-card').style.display = 'flex';
 
 
