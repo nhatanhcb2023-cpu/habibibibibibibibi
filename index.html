@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Năm Mới! 🎂</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #fff5f7 0%, #ffdde1 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Khu vực sân khấu chính */
+    #stage {
+      width: 100%;
+      max-width: 800px;
+      height: 420px;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+    }
+
+    /* Mèo chuối + dòng chữ bên dưới */
+    #cat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      z-index: 20;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+    #cat-box:hover { transform: scale(1.06); }
+    #cat-canvas {
+      width: 150px;
+      height: auto;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+    }
+    #hint-text {
+      margin-top: 10px;
+      background: #ff4757;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4);
+      animation: pulse 1.2s infinite;
+    }
+
+    /* Hiệu ứng mèo xoay vòng cực nhanh và bay sang phải */
+    .throw-cat {
+      animation: spinAndFly 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes spinAndFly {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      70% { transform: translate(260px, -90px) rotate(1440deg) scale(1.15); }
+      100% { transform: translate(430px, 10px) rotate(2160deg) scale(0.8); opacity: 0; }
+    }
+
+    /* Quả trứng bên phải */
+    #egg-box {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    #egg-canvas {
+      width: 170px;
+      height: auto;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.18));
+    }
+
+    /* Đường nứt trên trứng */
+    #crack-svg {
+      position: absolute;
+      width: 130px;
+      height: 150px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .shake-egg { animation: eggCrack 0.45s ease-in-out forwards; }
+    @keyframes eggCrack {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-18deg) scale(1.08); }
+      40% { transform: rotate(18deg) scale(1.12); }
+      60% { transform: rotate(-14deg) scale(1.15); }
+      80% { transform: rotate(14deg) scale(1.18); }
+    }
+
+    /* Màn hình kết quả sau khi trứng nở */
+    #birthday-card {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 240, 245, 0.96);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 50;
+      animation: popUp 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popUp {
+      0% { transform: scale(0.2); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #friend-photo {
+      width: 210px;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #ff6b81;
+      box-shadow: 0 12px 30px rgba(255, 107, 129, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .bday-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ff4757;
+      margin: 4px 0;
+    }
+
+    .bday-date {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffa502;
+      background: #fff;
+      padding: 6px 20px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin: 8px 0 14px;
+    }
+
+    /* Bánh kem sinh nhật CSS */
+    .cake {
+      font-size: 68px;
+      line-height: 1;
+      margin: 6px 0;
+      animation: bounce 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Tối ưu cho màn hình điện thoại dọc */
+    @media (max-width: 600px) {
+      #stage { padding: 0 16px; }
+      #cat-canvas { width: 110px; }
+      #egg-canvas { width: 125px; }
+      @keyframes spinAndFly {
+        0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+        70% { transform: translate(110px, -70px) rotate(1440deg) scale(1.1); }
+        100% { transform: translate(185px, 10px) rotate(2160deg) scale(0.8); opacity: 0; }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="stage">
+    <!-- Mèo chuối bên trái -->
+    <div id="cat-box" onclick="startMeme()">
+      <canvas id="cat-canvas"></canvas>
+      <div id="hint-text">Bấm vào con mèo 👆</div>
+    </div>
+
+    <!-- Quả trứng bên phải -->
+    <div id="egg-box">
+      <canvas id="egg-canvas"></canvas>
+      <svg id="crack-svg" viewBox="0 0 100 120">
+        <polyline points="50,10 42,35 58,50 40,72 55,90 48,110"
+                  fill="none" stroke="#4a2c11" stroke-width="4" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Khung chúc mừng nở ra từ trứng -->
+  <div id="birthday-card">
+    <!-- Đổi 'ban.jpg' thành tên ảnh người bạn muốn chúc -->
+    <img id="friend-photo" src="ban.jpg" alt="Ảnh sinh nhật" />
+    <div class="bday-title">Giáng Sinh Vui Vẻ! 🎉</div>
+    <!-- Sửa ngày sinh tại dòng dưới -->
+    <div class="bday-date">🎂 13 / 12 / 2008 🎂</div>
+    <div class="cake">🎂🕯️</div>
+    <p style="font-size: 16px; color: #2f3542; max-width: 380px; margin-top: 8px;">
+      Trong Khi Tôi Đang Code Thì Nhập Văn Bản! 🥳
+    </p>
+  </div>
+
+  <!-- Đổi 'nhac.mp3' thành tên file nhạc bạn tải lên GitHub -->
+  <audio id="bg-music" loop>
+    <source src="nhac.mp3" />
+  </audio>
+
+  <script>
+    let started = false;
+
+    // 1. Hàm tự động xóa phông xanh lá cho ảnh mèo chuối
+    function loadChromaKeyGreen(imgSrc, canvasId) {
+      const img = new Image();
+      img.crossOrigin = "Anonymous";
+      img.onload = () => {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const d = frame.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          // Lọc màu xanh lá sáng (green screen)
+          if (g > 150 && g > r * 1.4 && g > b * 1.4) {
+            d[i + 3] = 0;
+          }
+        }
+        ctx.putImageData(frame, 0, 0);
+      };
+      img.src = imgSrc;
+    }
+
+    // 2. Hàm tự động xóa phông trắng cho ảnh quả trứng
+    function loadRemoveWhite(imgSrc, canvasId) {
+      const img = new Image();
+      img.crossOrigin = "Anonymous";
+      img.onload = () => {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const d = frame.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          // Lọc nền trắng quanh quả trứng
+          if (r > 235 && g > 235 && b > 235) {
+            d[i + 3] = 0;
+          }
+        }
+        ctx.putImageData(frame, 0, 0);
+      };
+      img.src = imgSrc;
+    }
+
+    // Tải 2 ảnh bạn upload lên GitHub (đúng tên file)
+    loadChromaKeyGreen('meochuoi.png', 'cat-canvas');
+    loadRemoveWhite('trung.png', 'egg-canvas');
+
+    // 3. Kịch bản khi bấm vào con mèo
+    function startMeme() {
+      if (started) return;
+      started = true;
+
+      // Bật nhạc ngay lúc người dùng chạm vào mèo
+      const music = document.getElementById('bg-music');
+      music.play().catch(() => {});
+
+      // Ẩn dòng chữ nhắc và ném mèo xoay vòng bay sang quả trứng
+      document.getElementById('hint-text').style.display = 'none';
+      const catBox = document.getElementById('cat-box');
+      catBox.classList.add('throw-cat');
+
+      // Sau 0.75s mèo va vào trứng -> trứng rung và hiện vết nứt
+      setTimeout(() => {
+        document.getElementById('egg-box').classList.add('shake-egg');
+        document.getElementById('crack-svg').style.opacity = '1';
+      }, 750);
+
+      // Sau 1.3s trứng vỡ tung -> bung pháo giấy và hiện ảnh + ngày sinh + bánh kem
+      setTimeout(() => {
+        document.getElementById('stage').style.display = 'none';
+        document.getElementById('birthday-card').style.display = 'flex';
+        confetti({ particleCount: 180, spread: 90, origin: { y: 0.6 } });
+      }, 1300);
+    }
+  </script>
+</body>
+</html>
